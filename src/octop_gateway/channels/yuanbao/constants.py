@@ -1,4 +1,4 @@
-"""Constants for the Tencent Yuanbao channel."""
+﻿"""Constants for the 融智元宝 channel."""
 
 from __future__ import annotations
 
@@ -59,3 +59,4 @@ _INBOUND_DEDUPE_TTL_SECONDS = 300.0
 _UPLOAD_INFO_PATH = "/api/resource/genUploadInfo"
 _RESOURCE_DOWNLOAD_PATH = "/api/resource/v1/download"
 _MAX_MEDIA_SIZE_BYTES = 50 * 1024 * 1024
+
