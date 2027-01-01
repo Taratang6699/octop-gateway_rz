@@ -481,7 +481,7 @@ class DingTalkChannel(BaseChannel):
             payload = {
                 "msgtype": "markdown",
                 "markdown": {
-                    "title": "Octop",
+                    "title": "融智",
                     "text": text,
                 },
             }
@@ -520,7 +520,7 @@ class DingTalkChannel(BaseChannel):
             msg_param = {"content": text}
         else:
             msg_key = "sampleMarkdown"
-            msg_param = {"title": "Octop", "text": text}
+            msg_param = {"title": "融智", "text": text}
 
         is_group = chat_type == "group" or str(meta.get("conversation_type", "1")) != "1"
         if is_group:

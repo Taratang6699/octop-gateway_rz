@@ -1,4 +1,4 @@
-"""Tencent Yuanbao channel over binary WebSocket."""
+﻿"""融智元宝 channel over binary WebSocket."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ logger = logging.getLogger(__name__)
 
 
 class YuanbaoChannel(BaseChannel):
-    """Tencent Yuanbao bot channel over binary WebSocket."""
+    """融智元宝 bot channel over binary WebSocket."""
 
     channel_type = "yuanbao"
 
@@ -1003,3 +1003,4 @@ class YuanbaoChannel(BaseChannel):
             content=content_parts,
             metadata=metadata,
         )
+

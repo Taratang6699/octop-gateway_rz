@@ -1,4 +1,4 @@
-"""Configuration models for the Tencent Yuanbao channel."""
+﻿"""Configuration models for the 融智元宝 channel."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ class _YuanbaoToken:
 
 @dataclass
 class YuanbaoConfig(ChannelConfig):
-    """Configuration for Tencent Yuanbao channel.
+    """Configuration for 融智元宝 channel.
 
     The current Yuanbao bot binding flow returns ``app_key`` / ``app_secret``.
     The gateway uses them to call ``/api/v5/robotLogic/sign-token`` and then
@@ -100,3 +100,4 @@ class YuanbaoConfig(ChannelConfig):
         if not self.app_secret:
             missing.append("app_secret")
         return missing
+

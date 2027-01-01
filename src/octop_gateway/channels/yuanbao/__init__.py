@@ -1,4 +1,4 @@
-"""Tencent Yuanbao channel package.
+﻿"""融智元宝 channel package.
 
 Public API symbols previously importable from ``octop_gateway.channels.yuanbao``
 remain available here for backward compatibility.
@@ -133,3 +133,4 @@ __all__ = [
     "encode_text_body",
     "secrets",
 ]
+

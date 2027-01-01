@@ -1,7 +1,7 @@
 ---
 name: publish
 description: >-
-  Publish the octop-gateway Python package: cut a release branch from develop, bump
+  Publish the 融智 Python package: cut a release branch from develop, bump
   version, update CHANGELOG / README, open a PR to main; after merge, Actions
   tag on main (PyPI + GitHub Release) and sync main into develop. Use when the
   user asks to publish, release, bump version, cut a release, or run /publish.
@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 # Publish
 
-自动化 octop-gateway（PyPI: `octop-gateway`）的完整发布流程。
+自动化融智（PyPI 包名 `octop-gateway`）的完整发布流程。
 
 **开始时宣告：** "正在使用 publish 技能发布版本 {VERSION}。"
 

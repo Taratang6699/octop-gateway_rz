@@ -1,4 +1,4 @@
-"""Channel manager: orchestrates multiple channels with session-aware batching."""
+﻿"""Channel manager: orchestrates multiple channels with session-aware batching."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-# Optional hook invoked before the per-session lock is acquired. Used by Octop
+# Optional hook invoked before the per-session lock is acquired. Used by 融智
 # to signal ``/stop`` / ``/cancel`` without waiting for the in-flight turn.
 PreLockHandler = Callable[[str, InboundMessage], Awaitable[None]]
 MessagePredicate = Callable[[InboundMessage], bool]
@@ -65,7 +65,7 @@ def _config_class_for(channel_cls: type[BaseChannel]) -> type | None:
         resolved = param.annotation
 
     args = getattr(resolved, "__args__", None)
-    if args:  # Optional[Cfg] / Cfg | None → first non-None member
+    if args:  # Optional[Cfg] / Cfg | None 鈫?first non-None member
         for arg in args:
             if arg is not type(None):
                 resolved = arg
@@ -79,7 +79,7 @@ class ChannelManager:
 
     - Per-channel message queues
     - Configurable worker pool per channel
-    - Session-aware sequential processing (same session → no interleaving)
+    - Session-aware sequential processing (same session 鈫?no interleaving)
     - Cross-session parallelism
     - Proactive push API
 
@@ -163,7 +163,7 @@ class ChannelManager:
         self._loop = asyncio.get_running_loop()
 
         # Fall back to a filesystem backend rooted at "/" when the caller did
-        # not supply one — this mirrors the behaviour channels would otherwise
+        # not supply one 鈥?this mirrors the behaviour channels would otherwise
         # need to implement themselves and avoids hard failures on first media.
         if not self._media_backend:
             self._media_backend = FileSystemMediaBackend("/")
@@ -412,7 +412,7 @@ class ChannelManager:
                 tenant_id="tenant1",
             )
 
-        Or passing the Config dataclass directly — with tenant_id embedded
+        Or passing the Config dataclass directly 鈥?with tenant_id embedded
         (since all Config classes inherit ChannelConfig)::
 
             channel_id = await manager.add_channel(
@@ -431,36 +431,36 @@ class ChannelManager:
                 **Feishu** (``channel_type="feishu"``, :class:`~octop_gateway.channels.feishu.FeishuConfig`)::
 
                     config = {
-                        "app_id":             "cli_xxxx",   # required — Feishu App ID
-                        "app_secret":         "secret",     # required — Feishu App Secret
-                        "verification_token": "",           # optional — HTTP callback token
-                        "encrypt_key":        "",           # optional — event encryption key
+                        "app_id":             "cli_xxxx",   # required 鈥?Feishu App ID
+                        "app_secret":         "secret",     # required 鈥?Feishu App Secret
+                        "verification_token": "",           # optional 鈥?HTTP callback token
+                        "encrypt_key":        "",           # optional 鈥?event encryption key
                     }
 
                 **WeCom** (``channel_type="wecom"``, :class:`~octop_gateway.channels.wecom.WeComConfig`)::
 
                     config = {
-                        "bot_id": "xxxx",   # required — AI Bot ID from WeCom admin console
-                        "secret": "yyyy",   # required — bot secret for authentication
-                        "ws_url": "",       # optional — custom WebSocket URL
+                        "bot_id": "xxxx",   # required 鈥?AI Bot ID from WeCom admin console
+                        "secret": "yyyy",   # required 鈥?bot secret for authentication
+                        "ws_url": "",       # optional 鈥?custom WebSocket URL
                     }
 
                 **QQ** (``channel_type="qq"``, :class:`~octop_gateway.channels.qq.QQConfig`)::
 
                     config = {
-                        "app_id":  "1234567",   # required — QQ Bot application ID
-                        "token":   "xxxx",      # required — bot token for authentication
-                        "secret":  "yyyy",      # required — app secret for signature verification
-                        "sandbox": False,       # optional — use sandbox endpoint
-                        "intents": None,        # optional — event subscription bitmask
+                        "app_id":  "1234567",   # required 鈥?QQ Bot application ID
+                        "token":   "xxxx",      # required 鈥?bot token for authentication
+                        "secret":  "yyyy",      # required 鈥?app secret for signature verification
+                        "sandbox": False,       # optional 鈥?use sandbox endpoint
+                        "intents": None,        # optional 鈥?event subscription bitmask
                     }
 
                 **DingTalk** (``channel_type="dingtalk"``, :class:`~octop_gateway.channels.dingtalk.DingTalkConfig`)::
 
                     config = {
-                        "app_key":    "dingxxx",  # required — Client ID
-                        "app_secret": "yyyy",     # required — Client Secret
-                        "robot_code": "",         # optional — robot code; defaults to app_key
+                        "app_key":    "dingxxx",  # required 鈥?Client ID
+                        "app_secret": "yyyy",     # required 鈥?Client Secret
+                        "robot_code": "",         # optional 鈥?robot code; defaults to app_key
                     }
 
                 **WeChat/Weixin** (``channel_type="weixin"``,
@@ -475,11 +475,11 @@ class ChannelManager:
                 **Yuanbao** (``channel_type="yuanbao"``, :class:`~octop_gateway.channels.yuanbao.YuanbaoConfig`)::
 
                     config = {
-                        "app_key":    "xxxx",  # required — Yuanbao bot App Key
-                        "app_secret": "yyyy",  # required — Yuanbao bot App Secret
+                        "app_key":    "xxxx",  # required 鈥?Yuanbao bot App Key
+                        "app_secret": "yyyy",  # required 鈥?Yuanbao bot App Secret
                         "api_domain": "https://bot.yuanbao.tencent.com",
                         "ws_url":     "wss://bot-wss.yuanbao.tencent.com/wss/connection",
-                        "route_env":  "",      # optional — internal routing environment
+                        "route_env":  "",      # optional 鈥?internal routing environment
                     }
 
                     Rich media uses the manager's ``MediaBackend`` to load
@@ -806,7 +806,7 @@ class ChannelManager:
                 # Merge batch if multiple
                 merged = channel.merge_inbound(batch) if len(batch) > 1 else batch[0]
 
-                # Allow hosts (Octop) to act before the session lock — e.g. signal
+                # Allow hosts (融智) to act before the session lock 鈥?e.g. signal
                 # cancel for /stop so the in-flight turn can release the lock.
                 if self._on_pre_lock is not None:
                     try:
@@ -1064,7 +1064,7 @@ class ChannelManager:
         processor: MessageProcessor | None = None,
         **kwargs: Any,
     ) -> str:
-        """Add a Tencent Yuanbao channel.
+        """Add a 融智元宝 channel.
 
         Shorthand for ``add_channel(channel_type="yuanbao", config=config, ...)``.
 
@@ -1149,3 +1149,4 @@ class ChannelManager:
     ) -> str:
         """Add a WhatsApp channel (Official Meta Cloud API or self-hosted WAHA/Evolution QR bridge)."""
         return await self.add_channel("whatsapp", config, processor=processor, **kwargs)
+
