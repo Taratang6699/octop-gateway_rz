@@ -523,7 +523,7 @@ class TestDingTalkChannelUnit:
 
         assert http.payload == {
             "msgtype": "markdown",
-            "markdown": {"title": "Octop", "text": "**bold**\n\n- item"},
+            "markdown": {"title": "融智", "text": "**bold**\n\n- item"},
         }
 
     @pytest.mark.asyncio
@@ -608,6 +608,8 @@ class TestDingTalkChannelUnit:
         assert len(http.calls) == 1
         assert http.calls[0][0] == "https://api.dingtalk.com/v1.0/robot/groupMessages/send"
         assert http.calls[0][1]["openConversationId"] == "cid_group_expired"
+        assert http.calls[0][1]["msgKey"] == "sampleMarkdown"
+        assert json.loads(http.calls[0][1]["msgParam"]) == {"title": "融智", "text": "群聊审批后回复"}
 
     @pytest.mark.asyncio
     async def test_ai_streaming_card_lifecycle_and_fallback(self) -> None:
